@@ -44,7 +44,7 @@ jobs:
 
   jvm-ci:
     name: 'JVM CI'
-    uses: 'JorisJonkers-dev/github-workflows/.github/workflows/jvm-ci.yml@b14d5e031f1abd5bec45e50c898e9e73f3ffc534' # v0.50.4
+    uses: 'JorisJonkers-dev/github-workflows/.github/workflows/jvm-ci.yml@44af6285162c11ae9e9ed0cba70ad1507886b347' # v0.51.2
     with:
       require-package-proxy: true
       java-version: '21'
