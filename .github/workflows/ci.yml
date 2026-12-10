@@ -46,7 +46,6 @@ jobs:
     name: 'JVM CI'
     uses: 'JorisJonkers-dev/github-workflows/.github/workflows/jvm-ci.yml@v1'
     with:
-      require-package-proxy: true
       java-version: '21'
       gradle-args: '--no-daemon --stacktrace'
       lint-gradle-args: 'detektMain detektTest detektIntegrationTest ktlintCheck'
@@ -55,7 +54,6 @@ jobs:
       # Reads the public dev.jorisjonkers convention plugins from the gradle-conventions
       # GitHub Packages registry; the default workflow token can read public org packages.
       packages-token: ${{ secrets.GITHUB_TOKEN }}
-      PACKAGES_PROXY_TOKEN: ${{ secrets.PACKAGES_PROXY_TOKEN }}
 
   pipeline-complete:
     name: 'Pipeline Complete'
