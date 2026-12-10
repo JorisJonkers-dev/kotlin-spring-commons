@@ -17,8 +17,6 @@ jobs:
       - uses: 'JorisJonkers-dev/github-workflows/actions/setup-java-gradle@v1'
         with:
           java-version: '21.0.12+8.0.LTS'
-          packages-proxy-token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
-          require-package-proxy: true
       - name: 'Publish'
         env:
           GITHUB_ACTOR: ${{ github.actor }}
