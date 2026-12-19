@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.11.2](https://github.com/JorisJonkers-dev/kotlin-spring-commons/compare/v0.11.1...v0.11.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** update dependency io.micrometer:micrometer-core to v1.15.12 [security] ([#82](https://github.com/JorisJonkers-dev/kotlin-spring-commons/issues/82)) ([4d0abc3](https://github.com/JorisJonkers-dev/kotlin-spring-commons/commit/4d0abc3533e17778314fdfa4bd72ad337da4c5ac))
+* **deps:** update dependency io.opentelemetry:opentelemetry-api to v1.67.0 [security] ([#86](https://github.com/JorisJonkers-dev/kotlin-spring-commons/issues/86)) ([29259e8](https://github.com/JorisJonkers-dev/kotlin-spring-commons/commit/29259e8669468a0aa03acde1feee7155ac2f957d))
+* **deps:** update dependency org.springframework.security:spring-security-web to v7.0.6 [security] ([#83](https://github.com/JorisJonkers-dev/kotlin-spring-commons/issues/83)) ([757b4eb](https://github.com/JorisJonkers-dev/kotlin-spring-commons/commit/757b4ebf86185c75c889861950830ebee4d614a5))
+* **deps:** update dependency tools.jackson.core:jackson-databind to v3.1.7 [security] ([#84](https://github.com/JorisJonkers-dev/kotlin-spring-commons/issues/84)) ([d2f2f9a](https://github.com/JorisJonkers-dev/kotlin-spring-commons/commit/d2f2f9af3d2058d952f2806e53aa4aec3834bb5d))
+* **deps:** update spring.boot to v4.0.7 [security] ([#85](https://github.com/JorisJonkers-dev/kotlin-spring-commons/issues/85)) ([7b4019d](https://github.com/JorisJonkers-dev/kotlin-spring-commons/commit/7b4019d510ef0a044fd4ac0aaff5d73efa58b39f))
+
 ## [0.11.1](https://github.com/JorisJonkers-dev/kotlin-spring-commons/compare/v0.11.0...v0.11.1) (2026-11-12)
 
 
