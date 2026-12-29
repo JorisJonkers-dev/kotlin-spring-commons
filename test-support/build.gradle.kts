@@ -22,6 +22,9 @@ dependencies {
     api(libs.spring.test)
     api(libs.springdoc.openapi.starter.webmvc.api)
 
+    // swagger-core maps the OpenAPI document with Jackson 2, which springdoc no longer passes on.
+    implementation(libs.jackson.databind)
+
     testRuntimeOnly(libs.junit.platform.launcher)
 }
 

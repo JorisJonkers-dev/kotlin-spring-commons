@@ -30,6 +30,7 @@ archunit-junit5 = { module = "com.tngtech.archunit:archunit-junit5", version.ref
 aspectjweaver = { module = "org.aspectj:aspectjweaver", version.ref = "aspectj" }
 assertj-core = { module = "org.assertj:assertj-core", version.ref = "assertj" }
 crac = { module = "org.crac:crac", version.ref = "crac" }
+jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }
 jackson-datatype-jsr310 = { module = "com.fasterxml.jackson.datatype:jackson-datatype-jsr310", version.ref = "jackson" }
 jackson-module-kotlin = { module = "com.fasterxml.jackson.module:jackson-module-kotlin", version.ref = "jackson" }
 tools-jackson-databind = { module = "tools.jackson.core:jackson-databind", version.ref = "jackson3" }

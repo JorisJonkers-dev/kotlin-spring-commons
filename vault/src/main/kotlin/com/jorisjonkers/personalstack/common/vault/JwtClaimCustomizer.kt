@@ -34,7 +34,7 @@ class CompositeJwtClaimCustomizer(
                 claims = claims,
             )
         customizers.forEach { it.customize(customizationContext) }
-        claims.filterValues { it != null }.forEach { (name, value) -> context.claims.claim(name, value) }
+        claims.forEach { (name, value) -> value?.let { context.claims.claim(name, it) } }
     }
 
     companion object {
