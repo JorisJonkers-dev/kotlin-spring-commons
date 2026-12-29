@@ -70,14 +70,14 @@ class OpenApiSliceExporterTest
             val json = OpenApiSliceExporter.exportJson(mockMvc, "/api/v1/api-docs")
             val root = objectMapper.readTree(json)
 
-            assertThat(root.path("openapi").asText()).startsWith("3.")
-            assertThat(root.at("/info/title").asText()).isEqualTo("Synthetic Commons API")
-            assertThat(root.at("/paths/~1widgets~1{id}/get/summary").asText()).isEqualTo("Fetch widget")
-            assertThat(root.at("/paths/~1widgets/post/summary").asText()).isEqualTo("Create widget")
+            assertThat(root.path("openapi").asString()).startsWith("3.")
+            assertThat(root.at("/info/title").asString()).isEqualTo("Synthetic Commons API")
+            assertThat(root.at("/paths/~1widgets~1{id}/get/summary").asString()).isEqualTo("Fetch widget")
+            assertThat(root.at("/paths/~1widgets/post/summary").asString()).isEqualTo("Create widget")
             val createWidgetNameType =
                 root
                     .at("/components/schemas/CreateWidgetRequest/properties/name/type")
-                    .asText()
+                    .asString()
             assertThat(createWidgetNameType).isEqualTo("string")
             assertThat(json).endsWith("\n")
         }
@@ -87,7 +87,7 @@ class OpenApiSliceExporterTest
             val json = OpenApiSliceExporter.exportJson(mockMvc, "api/v1/api-docs")
             val root = objectMapper.readTree(json)
 
-            assertThat(root.at("/info/title").asText()).isEqualTo("Synthetic Commons API")
+            assertThat(root.at("/info/title").asString()).isEqualTo("Synthetic Commons API")
         }
 
         @Test
@@ -95,7 +95,7 @@ class OpenApiSliceExporterTest
             val json = OpenApiSliceExporter.exportJson(mockMvcReturning(VALID_OPENAPI_JSON))
             val root = objectMapper.readTree(json)
 
-            assertThat(root.at("/info/title").asText()).isEqualTo("Stub API")
+            assertThat(root.at("/info/title").asString()).isEqualTo("Stub API")
         }
 
         @Test

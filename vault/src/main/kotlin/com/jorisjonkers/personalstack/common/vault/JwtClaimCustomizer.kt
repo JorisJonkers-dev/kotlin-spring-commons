@@ -1,6 +1,7 @@
 package com.jorisjonkers.personalstack.common.vault
 
 import org.springframework.security.core.Authentication
+import org.springframework.security.oauth2.server.authorization.client.RegisteredClient
 import org.springframework.security.oauth2.server.authorization.token.JwtEncodingContext
 import org.springframework.security.oauth2.server.authorization.token.OAuth2TokenCustomizer
 import java.util.Collections
@@ -28,9 +29,9 @@ class CompositeJwtClaimCustomizer(
         val customizationContext =
             JwtClaimCustomizationContext(
                 principalName = context.getPrincipal<Authentication>()?.name,
-                clientId = context.registeredClient?.clientId,
+                clientId = context.get(RegisteredClient::class.java)?.clientId,
                 tokenType = context.tokenType.value,
-                authorizedScopes = context.authorizedScopes ?: emptySet(),
+                authorizedScopes = context.authorizedScopes,
                 claims = claims,
             )
         customizers.forEach { it.customize(customizationContext) }
