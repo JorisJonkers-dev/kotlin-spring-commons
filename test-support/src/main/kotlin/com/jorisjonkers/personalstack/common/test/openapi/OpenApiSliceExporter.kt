@@ -1,13 +1,14 @@
 package com.jorisjonkers.personalstack.common.test.openapi
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.databind.SerializationFeature
 import io.swagger.v3.core.util.Yaml
 import org.springframework.http.MediaType
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.status
+import tools.jackson.core.JacksonException
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.SerializationFeature
+import tools.jackson.databind.json.JsonMapper
 import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path
@@ -16,15 +17,12 @@ object OpenApiSliceExporter {
     const val DEFAULT_API_DOCS_PATH = "/v3/api-docs"
 
     private val jsonMapper =
-        ObjectMapper().apply {
-            enable(SerializationFeature.INDENT_OUTPUT)
-            enable(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS)
-        }
+        JsonMapper
+            .builder()
+            .enable(SerializationFeature.INDENT_OUTPUT, SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS)
+            .build()
 
-    private val yamlMapper =
-        Yaml.mapper().copy().apply {
-            enable(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS)
-        }
+    private val yamlWriter = Yaml.mapper().writer().with(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS)
 
     @JvmStatic
     fun exportJson(
@@ -45,7 +43,7 @@ object OpenApiSliceExporter {
         docsPath: String = DEFAULT_API_DOCS_PATH,
     ): String {
         val tree = readJson(fetchJson(mockMvc, docsPath), docsPath)
-        return withTrailingNewline(yamlMapper.writeValueAsString(tree))
+        return withTrailingNewline(yamlWriter.writeValueAsString(tree))
     }
 
     @JvmStatic
@@ -101,7 +99,7 @@ object OpenApiSliceExporter {
     ): JsonNode =
         try {
             jsonMapper.readTree(raw)
-        } catch (ex: IOException) {
+        } catch (ex: JacksonException) {
             throw OpenApiExportException("springdoc response from '$docsPath' was not valid OpenAPI JSON", ex)
         }
 
