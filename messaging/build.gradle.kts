@@ -15,14 +15,14 @@ dependencies {
     implementation(libs.tools.jackson.databind)
 
     compileOnly(libs.spring.boot.autoconfigure)
-    compileOnly(libs.spring.boot.starter.amqp)
+    compileOnly(libs.spring.boot.starter.rabbitmq)
     compileOnly(libs.spring.context)
 
     testImplementation(libs.junit.jupiter)
     testImplementation(libs.mockk)
     testImplementation(libs.assertj.core)
     testImplementation(libs.spring.boot.autoconfigure)
-    testImplementation(libs.spring.boot.starter.amqp)
+    testImplementation(libs.spring.boot.starter.rabbitmq)
     testImplementation(libs.spring.boot.test)
     testImplementation(libs.spring.test)
     testRuntimeOnly(libs.junit.platform.launcher)

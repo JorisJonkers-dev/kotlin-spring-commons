@@ -74,7 +74,7 @@ open class ForwardAuthIdentityAutoConfiguration {
         private val audience: String,
     ) : OAuth2TokenValidator<Jwt> {
         override fun validate(token: Jwt): OAuth2TokenValidatorResult =
-            if (token.audience.contains(audience)) {
+            if (token.audience.orEmpty().contains(audience)) {
                 OAuth2TokenValidatorResult.success()
             } else {
                 OAuth2TokenValidatorResult.failure(
