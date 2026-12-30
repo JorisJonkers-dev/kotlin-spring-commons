@@ -69,7 +69,12 @@ class BlockParserTest {
 
     @Test
     fun `form block parses with default submit label`() {
-        val raw = "```block\n{\"kind\":\"form\",\"schema\":{\"type\":\"object\"}}\n```"
+        val raw =
+            """
+            ```block
+            {"kind":"form","schema":{"type":"object"}}
+            ```
+            """.trimIndent()
 
         val blocks = parser.parse(raw)
 
@@ -80,7 +85,12 @@ class BlockParserTest {
 
     @Test
     fun `tool call block parses nullable result`() {
-        val raw = "```block\n{\"kind\":\"tool-call\",\"name\":\"search\",\"args\":{\"query\":\"status\"}}\n```"
+        val raw =
+            """
+            ```block
+            {"kind":"tool-call","name":"search","args":{"query":"status"}}
+            ```
+            """.trimIndent()
 
         val blocks = parser.parse(raw)
 
@@ -91,7 +101,12 @@ class BlockParserTest {
 
     @Test
     fun `approval block parses payload`() {
-        val raw = "```block\n{\"kind\":\"approval\",\"action\":\"push\",\"payload\":{\"branch\":\"main\"}}\n```"
+        val raw =
+            """
+            ```block
+            {"kind":"approval","action":"push","payload":{"branch":"main"}}
+            ```
+            """.trimIndent()
 
         val blocks = parser.parse(raw)
 

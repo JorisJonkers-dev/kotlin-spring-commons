@@ -13,7 +13,7 @@ import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 class BlockParser(
     private val mapper: ObjectMapper = jacksonObjectMapper(),
 ) {
-    private val fence = Regex("```block\\s*\\n([\\s\\S]*?)```", RegexOption.MULTILINE)
+    private val fence = Regex("""```block\s*\n([\s\S]*?)```""", RegexOption.MULTILINE)
 
     fun parse(stream: String): List<Block> {
         if (stream.isEmpty()) return emptyList()
