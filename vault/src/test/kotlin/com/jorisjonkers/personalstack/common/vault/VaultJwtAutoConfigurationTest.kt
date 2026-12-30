@@ -55,7 +55,7 @@ class VaultJwtAutoConfigurationTest {
                 VaultJwtProperties(enabled = true, keyName = "api-jwt"),
             )
 
-        assertThat(source.get(JWKSelector(JWKMatcher.Builder().keyID("api-jwt:v1").build()), null)).hasSize(1)
+        assertThat(source[JWKSelector(JWKMatcher.Builder().keyID("api-jwt:v1").build()), null]).hasSize(1)
     }
 
     @Test
