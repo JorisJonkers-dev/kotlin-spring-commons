@@ -107,7 +107,7 @@ class ForwardAuthIdentityFilter(
 
         private const val BEARER_PREFIX = "Bearer "
         private const val UNAUTHORIZED_PROBLEM_JSON =
-            "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401," +
-                "\"detail\":\"Missing or invalid caller identity.\"}"
+            """{"type":"about:blank","title":"Unauthorized","status":401,""" +
+                """"detail":"Missing or invalid caller identity."}"""
     }
 }

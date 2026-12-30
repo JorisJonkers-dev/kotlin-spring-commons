@@ -49,9 +49,8 @@ class FakeIdentity {
         server.start()
     }
 
-    private val base = URI.create("http://127.0.0.1:${server.address.port}")
-    val keys: URI = base.resolve("/oidc/keys")
-    val introspect: URI = base.resolve("/oidc/introspect")
+    val keys: URI = URI.create("http://127.0.0.1:${server.address.port}/oidc/keys")
+    val introspect: URI = URI.create("http://127.0.0.1:${server.address.port}/oidc/introspect")
 
     fun publish(jwks: String) {
         keysBody = jwks
