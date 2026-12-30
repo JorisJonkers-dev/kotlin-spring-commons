@@ -248,6 +248,25 @@ class ForwardAuthIdentityFilterTest {
     }
 
     @Test
+    fun `roles claim as an array maps to those roles`() {
+        val jwtDecoder = mockk<JwtDecoder>()
+        val filter = ForwardAuthIdentityFilter(ForwardAuthIdentityProperties(), jwtDecoder)
+        val chainCalls = AtomicInteger()
+        every { jwtDecoder.decode("edge-token") } returns jwt(roles = arrayOf("USER", "ADMIN"))
+
+        val response =
+            invoke(
+                filter = filter,
+                path = "/api/v1/widgets",
+                chainCalls = chainCalls,
+                headers = mapOf("X-Agents-Verified-Jwt" to "edge-token"),
+            )
+
+        assertThat(response.status).isEqualTo(200)
+        assertThat(lastPrincipal?.roles).containsExactlyInAnyOrder("USER", "ADMIN")
+    }
+
+    @Test
     fun `absent roles claim maps to an empty role set`() {
         val jwtDecoder = mockk<JwtDecoder>()
         val filter = ForwardAuthIdentityFilter(ForwardAuthIdentityProperties(), jwtDecoder)
