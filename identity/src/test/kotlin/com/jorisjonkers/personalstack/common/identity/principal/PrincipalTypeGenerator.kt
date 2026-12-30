@@ -70,10 +70,13 @@ object PrincipalTypeGenerator {
                 """    ${it.uppercase().replace('-', '_')}("$it"),""" + "\n"
             }
         types +=
-            "${docOf(field)}enum class $name(" + "\n" +
-                "    val value: String," + "\n" +
-                ") {" + "\n" +
-                "$values}" + "\n"
+            buildString {
+                append(docOf(field))
+                appendLine("enum class $name(")
+                appendLine("    val value: String,")
+                appendLine(") {")
+                appendLine("$values}")
+            }
         return name
     }
 
