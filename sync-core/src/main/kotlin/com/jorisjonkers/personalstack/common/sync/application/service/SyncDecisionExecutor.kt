@@ -15,7 +15,7 @@ import java.time.Duration
 import java.time.Instant
 
 internal class SyncDecisionExecutor<A : Any, R : Any, RID : Any, KEY : Any, SCOPE : Any>(
-    private val definition: SyncDefinition<A, R, RID, KEY, SCOPE>,
+    definition: SyncDefinition<A, R, RID, KEY, SCOPE>,
     private val clock: Clock,
     private val syncName: SyncName,
 ) {

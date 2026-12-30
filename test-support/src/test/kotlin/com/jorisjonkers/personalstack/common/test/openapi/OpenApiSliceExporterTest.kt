@@ -109,7 +109,7 @@ class OpenApiSliceExporterTest
             val yaml = OpenApiSliceExporter.exportYaml(mockMvcReturning(VALID_OPENAPI_JSON))
             OpenApiSliceExporter.writeYaml(mockMvcReturning(VALID_OPENAPI_JSON), yamlPath)
 
-            assertThat(Files.readString(jsonPath)).contains("\"title\" : \"Stub API\"")
+            assertThat(Files.readString(jsonPath)).contains(""""title" : "Stub API"""")
             assertThat(yaml).contains("Stub API").endsWith("\n")
             assertThat(Files.readString(yamlPath)).contains("Stub API").endsWith("\n")
         }
@@ -124,7 +124,7 @@ class OpenApiSliceExporterTest
             OpenApiSliceExporter.writeJson(mockMvc, jsonPath, "/api/v1/api-docs")
             OpenApiSliceExporter.writeYaml(mockMvc, yamlPath, "/api/v1/api-docs")
 
-            assertThat(Files.readString(jsonPath)).contains("\"title\" : \"Synthetic Commons API\"")
+            assertThat(Files.readString(jsonPath)).contains(""""title" : "Synthetic Commons API"""")
             assertThat(Files.readString(yamlPath))
                 .contains("openapi:")
                 .contains("Synthetic Commons API")

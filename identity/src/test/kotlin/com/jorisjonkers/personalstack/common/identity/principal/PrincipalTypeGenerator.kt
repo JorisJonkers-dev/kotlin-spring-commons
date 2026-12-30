@@ -67,9 +67,13 @@ object PrincipalTypeGenerator {
     ): String {
         val values =
             field.path("enum").map { it.asText() }.sorted().joinToString("") {
-                "    ${it.uppercase().replace('-', '_')}(\"$it\"),\n"
+                """    ${it.uppercase().replace('-', '_')}("$it"),""" + "\n"
             }
-        types += "${docOf(field)}enum class $name(\n    val value: String,\n) {\n$values}\n"
+        types +=
+            "${docOf(field)}enum class $name(" + "\n" +
+                "    val value: String," + "\n" +
+                ") {" + "\n" +
+                "$values}" + "\n"
         return name
     }
 

@@ -17,8 +17,12 @@ import java.time.Duration
 
 class VaultJwtAutoConfigurationTest {
     private val config = VaultJwtAutoConfiguration()
-    private val keyPair = KeyPairGenerator.getInstance("RSA").apply { initialize(2048) }.generateKeyPair()
-    private val publicKey = keyPair.public as RSAPublicKey
+    private val publicKey =
+        KeyPairGenerator
+            .getInstance("RSA")
+            .apply { initialize(2048) }
+            .generateKeyPair()
+            .public as RSAPublicKey
 
     @Test
     fun `properties expose documented defaults`() {
