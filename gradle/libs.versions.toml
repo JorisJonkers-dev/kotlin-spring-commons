@@ -1,28 +1,28 @@
 [versions]
-aspectj = "1.9.25.1"
-gradle-conventions = "0.7.4"
+aspectj = "1.9.27"
+gradle-conventions = "0.7.5"
 assertj = "3.27.7"
-archunit = "1.4.2"
+archunit = "1.5.1"
 crac = "1.5.0"
-jackson = "2.21.3"
-jackson3 = "3.1.7"
-jooq = "3.21.4"
-junit-jupiter = "6.1.0"
+jackson = "2.23.1"
+jackson3 = "3.3.1"
+jooq = "3.21.10"
+junit-jupiter = "6.1.3"
 jakarta-servlet = "6.1.0"
 jakarta-mail = "2.0.5"
-kotlin = "2.3.21"
-micrometer = "1.15.12"
-mockk = "1.14.9"
-nimbus-jose-jwt = "10.9"
-resilience4j = "2.3.0"
-opentelemetry = "1.67.0"
-playwright = "1.60.0"
-rest-assured = "6.0.0"
-spring-boot = "4.0.7"
-spring-framework = "7.0.7"
-spring-security = "7.0.9"
-springdoc = "3.0.3"
-spring-vault = "4.0.2"
+kotlin = "2.5.0"
+micrometer = "1.18.1"
+mockk = "1.14.13"
+nimbus-jose-jwt = "10.11.1"
+resilience4j = "2.4.0"
+opentelemetry = "1.69.1"
+playwright = "1.66.0"
+rest-assured = "6.3.0"
+spring-boot = "4.2.1"
+spring-framework = "7.1.1"
+spring-security = "7.2.1"
+springdoc = "3.3.0"
+spring-vault = "4.1.2"
 testcontainers = "2.0.5"
 
 [libraries]
@@ -49,7 +49,7 @@ playwright = { module = "com.microsoft.playwright:playwright", version.ref = "pl
 rest-assured = { module = "io.rest-assured:rest-assured", version.ref = "rest-assured" }
 spring-aop = { module = "org.springframework:spring-aop", version.ref = "spring-framework" }
 spring-boot-autoconfigure = { module = "org.springframework.boot:spring-boot-autoconfigure", version.ref = "spring-boot" }
-spring-boot-starter-amqp = { module = "org.springframework.boot:spring-boot-starter-amqp", version.ref = "spring-boot" }
+spring-boot-starter-rabbitmq = { module = "org.springframework.boot:spring-boot-starter-rabbitmq", version.ref = "spring-boot" }
 spring-boot-starter-mail = { module = "org.springframework.boot:spring-boot-starter-mail", version.ref = "spring-boot" }
 spring-boot-starter-oauth2-authorization-server = { module = "org.springframework.boot:spring-boot-starter-oauth2-authorization-server", version.ref = "spring-boot" }
 spring-boot-starter-validation = { module = "org.springframework.boot:spring-boot-starter-validation", version.ref = "spring-boot" }

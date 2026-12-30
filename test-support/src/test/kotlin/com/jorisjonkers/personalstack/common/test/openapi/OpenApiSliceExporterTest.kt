@@ -1,6 +1,5 @@
 package com.jorisjonkers.personalstack.common.test.openapi
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.Parameter
 import io.swagger.v3.oas.annotations.media.Schema
@@ -35,6 +34,7 @@ import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.ResponseStatus
 import org.springframework.web.bind.annotation.RestController
 import org.springframework.web.bind.annotation.RestControllerAdvice
+import tools.jackson.databind.ObjectMapper
 import java.nio.file.Files
 import java.nio.file.Path
 
@@ -70,14 +70,14 @@ class OpenApiSliceExporterTest
             val json = OpenApiSliceExporter.exportJson(mockMvc, "/api/v1/api-docs")
             val root = objectMapper.readTree(json)
 
-            assertThat(root.path("openapi").asText()).startsWith("3.")
-            assertThat(root.at("/info/title").asText()).isEqualTo("Synthetic Commons API")
-            assertThat(root.at("/paths/~1widgets~1{id}/get/summary").asText()).isEqualTo("Fetch widget")
-            assertThat(root.at("/paths/~1widgets/post/summary").asText()).isEqualTo("Create widget")
+            assertThat(root.path("openapi").asString()).startsWith("3.")
+            assertThat(root.at("/info/title").asString()).isEqualTo("Synthetic Commons API")
+            assertThat(root.at("/paths/~1widgets~1{id}/get/summary").asString()).isEqualTo("Fetch widget")
+            assertThat(root.at("/paths/~1widgets/post/summary").asString()).isEqualTo("Create widget")
             val createWidgetNameType =
                 root
                     .at("/components/schemas/CreateWidgetRequest/properties/name/type")
-                    .asText()
+                    .asString()
             assertThat(createWidgetNameType).isEqualTo("string")
             assertThat(json).endsWith("\n")
         }
@@ -87,7 +87,7 @@ class OpenApiSliceExporterTest
             val json = OpenApiSliceExporter.exportJson(mockMvc, "api/v1/api-docs")
             val root = objectMapper.readTree(json)
 
-            assertThat(root.at("/info/title").asText()).isEqualTo("Synthetic Commons API")
+            assertThat(root.at("/info/title").asString()).isEqualTo("Synthetic Commons API")
         }
 
         @Test
@@ -95,7 +95,7 @@ class OpenApiSliceExporterTest
             val json = OpenApiSliceExporter.exportJson(mockMvcReturning(VALID_OPENAPI_JSON))
             val root = objectMapper.readTree(json)
 
-            assertThat(root.at("/info/title").asText()).isEqualTo("Stub API")
+            assertThat(root.at("/info/title").asString()).isEqualTo("Stub API")
         }
 
         @Test
@@ -109,7 +109,7 @@ class OpenApiSliceExporterTest
             val yaml = OpenApiSliceExporter.exportYaml(mockMvcReturning(VALID_OPENAPI_JSON))
             OpenApiSliceExporter.writeYaml(mockMvcReturning(VALID_OPENAPI_JSON), yamlPath)
 
-            assertThat(Files.readString(jsonPath)).contains("\"title\" : \"Stub API\"")
+            assertThat(Files.readString(jsonPath)).contains(""""title" : "Stub API"""")
             assertThat(yaml).contains("Stub API").endsWith("\n")
             assertThat(Files.readString(yamlPath)).contains("Stub API").endsWith("\n")
         }
@@ -124,7 +124,7 @@ class OpenApiSliceExporterTest
             OpenApiSliceExporter.writeJson(mockMvc, jsonPath, "/api/v1/api-docs")
             OpenApiSliceExporter.writeYaml(mockMvc, yamlPath, "/api/v1/api-docs")
 
-            assertThat(Files.readString(jsonPath)).contains("\"title\" : \"Synthetic Commons API\"")
+            assertThat(Files.readString(jsonPath)).contains(""""title" : "Synthetic Commons API"""")
             assertThat(Files.readString(yamlPath))
                 .contains("openapi:")
                 .contains("Synthetic Commons API")

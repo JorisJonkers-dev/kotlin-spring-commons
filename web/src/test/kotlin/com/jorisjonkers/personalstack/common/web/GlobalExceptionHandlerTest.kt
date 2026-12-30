@@ -336,7 +336,7 @@ class GlobalExceptionHandlerTest {
 
     @Test
     fun `logged summary uses the first non-blank line of a multi-line message`() {
-        val ex = RuntimeException("\n  \nfirst real line\nsecond line")
+        val ex = RuntimeException(listOf("", "  ", "first real line", "second line").joinToString("\n"))
 
         val logged = captureLogs { handler.handleUnexpected(ex, null) }
 
